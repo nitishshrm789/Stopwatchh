@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Stopwatch</title>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<main class="container">
+			<header>
+				<h1>Stopwatch</h1>
+			</header>
+
+			<section class="stopwatch" aria-label="Stopwatch">
+				<div id="display" class="display" aria-live="off">00:00.00</div>
+
+				<div class="controls" role="group" aria-label="Stopwatch controls">
+					<button id="startStop" class="btn primary" aria-pressed="false">Start</button>
+					<button id="lap" class="btn" disabled>Lap</button>
+					<button id="reset" class="btn" disabled>Reset</button>
+				</div>
+
+				<div class="laps-wrap">
+					<ol id="laps" class="laps" aria-live="polite"></ol>
+				</div>
+
+				<p class="hint">Shortcuts: <strong>Space</strong> Start/Stop — <strong>L</strong> Lap — <strong>R</strong> Reset</p>
+			</section>
+		</main>
+
+		<script src="script.js" defer></script>
+	</body>
+</html>

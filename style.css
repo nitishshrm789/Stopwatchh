@@ -1,0 +1,99 @@
+:root {
+	--bg: #0f1724;
+	--card: #0b1220;
+	--accent: #06b6d4;
+	--muted: #94a3b8;
+	--glass: rgba(255,255,255,0.04);
+	--radius: 12px;
+	--gap: 12px;
+}
+
+* { box-sizing: border-box; }
+html,body{height:100%;}
+body {
+	margin: 0;
+	font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	background: linear-gradient(180deg,#071026 0%, #071626 100%);
+	color: #e6eef6;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+
+.container {
+	width: 100%;
+	max-width: 720px;
+}
+
+.stopwatch {
+	background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+	border-radius: var(--radius);
+	padding: 28px;
+	box-shadow: 0 6px 24px rgba(2,6,23,0.6);
+}
+
+.display {
+	font-size: 3.2rem;
+	font-weight: 600;
+	text-align: center;
+	padding: 18px 12px;
+	border-radius: 10px;
+	background: var(--glass);
+	letter-spacing: 1px;
+}
+
+.controls {
+	display: flex;
+	gap: 12px;
+	justify-content: center;
+	margin: 16px 0;
+}
+
+.btn {
+	background: transparent;
+	border: 1px solid rgba(255,255,255,0.06);
+	color: inherit;
+	padding: 10px 16px;
+	border-radius: 10px;
+	cursor: pointer;
+	font-weight: 600;
+	transition: transform .08s ease, background .12s ease, color .12s ease;
+}
+
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn.primary {
+	background: linear-gradient(90deg, var(--accent), #7c3aed);
+	color: #061220;
+	border: none;
+}
+
+.btn[disabled] {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.laps-wrap {
+	max-height: 220px;
+	overflow: auto;
+	margin-top: 12px;
+	border-radius: 8px;
+	padding: 6px;
+	background: rgba(255,255,255,0.02);
+}
+
+.laps { list-style: none; margin: 0; padding: 0; }
+.laps li { display:flex; justify-content:space-between; padding:8px 10px; border-bottom: 1px solid rgba(255,255,255,0.02); font-size:0.95rem }
+.laps li .lap-num { color: var(--muted); margin-right: 8px }
+.laps li .lap-time { font-weight:700 }
+.laps li .lap-diff { color: var(--muted) }
+
+.hint { text-align:center; color: var(--muted); margin-top: 10px; font-size:0.9rem }
+
+@media (max-width:420px){
+	.display{font-size:2.4rem}
+	.btn{padding:8px 10px}
+}
+
